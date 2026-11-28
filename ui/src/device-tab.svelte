@@ -27,8 +27,11 @@
   const host = heldHost();
   const t = host.t;
 
-  const WHITE_PX = 44;
-  const BLACK_PX = 28;
+  // Key widths in spacing steps, the unit `w-11` and `w-7` are drawn in. The
+  // app scales the step with its density, so an offset in pixels drifts off
+  // the keys.
+  const WHITE_STEPS = 11;
+  const BLACK_STEPS = 7;
 
   const device = $derived(host.fleet.device(deviceId));
   const lock = $derived(lockReason(device));
@@ -100,7 +103,7 @@
     return Array.from({ length: 25 }, (_, offset) => {
       const note = base + offset;
       const black = (NAMES[note % 12] ?? '').includes('#');
-      const left = black ? whites * WHITE_PX - BLACK_PX / 2 : 0;
+      const left = black ? whites * WHITE_STEPS - BLACK_STEPS / 2 : 0;
       if (!black) whites += 1;
       const label =
         offset < COMPUTER_KEYS.length ? (COMPUTER_KEYS[offset] ?? '').toUpperCase() : '';
@@ -228,7 +231,7 @@
               : 'h-44 w-11 shrink-0 border border-border bg-white text-black/60',
             lit.includes(key.note) && 'bg-primary! text-primary-foreground!',
           ]}
-          style:left={key.black ? `${String(key.left)}px` : undefined}
+          style:left={key.black ? `calc(var(--spacing) * ${String(key.left)})` : undefined}
           onpointerdown={() => {
             hit(key.note);
           }}
