@@ -5,7 +5,7 @@
 name: printer-keys
 # A directory of files the host verifies against a digest and serves, and never runs.
 kind: asset
-version: 0.1.0
+version: 0.1.1
 license: MIT
 require:
   core: ">=0.1.0-beta.1"
